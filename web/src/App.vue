@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { nui } from './api'
+import { bootstrapChat, nui } from './api'
 import { t, setLocale } from './locale'
 import { ignoreAvailability } from './toolbarState.mjs'
 import StaffCases from './StaffCases.vue'
@@ -384,14 +384,17 @@ function closeContextMenu() {
   contextMenu.value = null
 }
 
+const startup = new AbortController()
+
 onMounted(() => {
   window.addEventListener('message', receive)
   window.addEventListener('keydown', keydown)
   window.addEventListener('click', closeContextMenu)
-  void nui('chat:ready')
+  void bootstrapChat(startup.signal)
 })
 
 onBeforeUnmount(() => {
+  startup.abort()
   window.clearTimeout(feedTimer)
   window.clearTimeout(errorTimer)
   window.removeEventListener('message', receive)
