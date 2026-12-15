@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "check": "pnpm lint && node --experimental-strip-types --test src/caseRequest.test.mjs src/locale.test.mjs src/toolbarState.test.mjs && pnpm build"
+    "check": "pnpm lint && node --experimental-strip-types --test src/bootstrap.test.mjs src/caseRequest.test.mjs src/locale.test.mjs src/toolbarState.test.mjs && pnpm build"
   },
   "dependencies": { "vue": "^3.5.13" },
   "devDependencies": {
